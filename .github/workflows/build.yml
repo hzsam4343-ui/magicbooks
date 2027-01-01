@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: unzip -o "*.zip"
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -13,7 +14,6 @@ jobs:
         with:
           gradle-version: '9.2.1'
           cache-provider: basic
-      - run: unzip -o "*.zip"
       - run: gradle build --no-daemon
         working-directory: magicbooks
       - uses: actions/upload-artifact@v7
