@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.2.1'
+          cache-provider: basic
+      - run: unzip -o "*.zip"
+      - run: gradle build --no-daemon
+        working-directory: magicbooks
+      - uses: actions/upload-artifact@v7
+        with:
+          name: magicbooks-jar
+          path: magicbooks/build/libs/*.jar
